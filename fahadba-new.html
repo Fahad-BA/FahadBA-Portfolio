@@ -103,7 +103,7 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
 <section id="education" class="reveal"><div class="sec"><span class="no">05</span><h2>Education</h2></div>
 <div class="edu" id="educationList"></div></section>
 
-<footer><span id="footerText"></span><span><a id="linkedinFooter" href="#">LinkedIn</a> · <a id="projectsFooter" href="#">Projects</a></span><span id="locationText"></span></footer>
+<footer><span id="footerText"></span><span><a id="linkedinFooter" href="#">LinkedIn</a><span id="projectsFooterWrap"> · <a id="projectsFooter" href="#">Projects</a></span></span><span id="locationText"></span></footer>
 </div>
 <script>
 function esc(s){return String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
@@ -121,7 +121,10 @@ fetch("https://control.fahadba.com/api/data").then(r=>r.json()).then(d=>{
  const lb=document.getElementById('linkedinBtn');if(lb)lb.href=st.linkedin_url||"#";
  const pb=document.getElementById('projectsBtn');if(pb)pb.href=st.projects_url||"#";
  ['linkedinTop','linkedinFooter'].forEach(id=>{const el=document.getElementById(id);if(el)el.href=st.linkedin_url||"#"});
- const pf=document.getElementById('projectsFooter');if(pf)pf.href=st.projects_url||"#";
+ const pf=document.getElementById('projectsFooter');
+ if(st.projects_url){if(pf)pf.href=st.projects_url}
+ else{const w=document.getElementById('projectsFooterWrap');if(w)w.style.display="none";
+      if(pb)pb.style.display="none"}
  const items=(st.marquee||"").split(",").map(x=>x.trim()).filter(Boolean);
  document.getElementById('marquee').innerHTML=[...items,...items,...items,...items].map(x=>esc(x)+"<i>✦</i>").join("");
  document.getElementById('skills').innerHTML=(d.skills||[]).map(x=>`<div>${esc(x.name)}</div>`).join("");
