@@ -25,9 +25,9 @@ h1 .accent{color:var(--accent)}
 .actions .fill{background:var(--ink);color:var(--paper)}.actions .fill:hover{background:var(--accent);border-color:var(--accent)}
 .actions .line{color:var(--ink)}.actions .line:hover{background:var(--ink);color:var(--paper)}
 .marquee{overflow:hidden;border-bottom:2px solid var(--ink);padding:14px 0;white-space:nowrap;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:14px}
-.marquee div{display:inline-block;animation:scroll 26s linear infinite}
+.marquee div{display:inline-flex;width:max-content;animation:marquee-move 22s linear infinite;will-change:transform}
 .marquee i{color:var(--accent);font-style:normal;margin:0 14px}
-@keyframes scroll{to{transform:translateX(-50%)}}
+@keyframes marquee-move{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 section{padding:64px 0;border-bottom:1px solid var(--line)}
 .sec{display:flex;align-items:baseline;gap:16px;margin-bottom:36px}
 .sec .no{background:var(--accent);color:#fff;font-size:12px;font-weight:800;padding:5px 10px;letter-spacing:.1em}
@@ -121,7 +121,7 @@ fetch("https://control.fahadba.com/api/data").then(r=>r.json()).then(d=>{
  const lb=document.getElementById('linkedinBtn');if(lb)lb.href=st.linkedin_url||"#";
  const pb=document.getElementById('projectsBtn');if(pb)pb.href=st.projects_url||"#";
  const items=(st.marquee||"").split(",").map(x=>x.trim()).filter(Boolean);
- document.getElementById('marquee').innerHTML=[...items,...items].map(x=>esc(x)+"<i>✦</i>").join("");
+ document.getElementById('marquee').innerHTML=[...items,...items,...items,...items].map(x=>esc(x)+"<i>✦</i>").join("");
  document.getElementById('skills').innerHTML=(d.skills||[]).map(x=>`<div>${esc(x.name)}</div>`).join("");
  document.getElementById('educationList').innerHTML=(d.education||[]).map(x=>`<div class="cert"><h3>${esc(x.name)}</h3><p>${esc(x.desc)}</p></div>`).join("");
 }).catch(()=>{});
